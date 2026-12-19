@@ -1,0 +1,184 @@
+{
+  "name": "us-obesity-by-state",
+  "title": "US Adult Obesity by State, 2011 to 2025",
+  "description": "A third of American adults (33.5%) had obesity in 2025, up from 27.4% in 2011. In 2011 no state had an adult obesity rate of 35% or more; in 2025 at least 21 did. Adult obesity rates for every state, DC and the territories, overall and for men and women, each year since 2011, from the CDC's Behavioral Risk Factor Surveillance System. Updated annually.",
+  "keywords": [
+    "obesity",
+    "health",
+    "BMI",
+    "BRFSS",
+    "CDC",
+    "states",
+    "united states"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://data.cdc.gov/Nutrition-Physical-Activity-and-Obesity/Nutrition-Physical-Activity-and-Obesity-Behavioral/hn4x-zwk7",
+      "title": "Public Domain (as stated on data.cdc.gov; work of the US federal government)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Centers for Disease Control and Prevention, Nutrition, Physical Activity, and Obesity - Behavioral Risk Factor Surveillance System (data.cdc.gov hn4x-zwk7), question Q036",
+      "path": "https://data.cdc.gov/Nutrition-Physical-Activity-and-Obesity/Nutrition-Physical-Activity-and-Obesity-Behavioral/hn4x-zwk7"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "us-obesity-by-state": {
+          "key": [
+            "year",
+            "location_code",
+            "sex"
+          ],
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "us-obesity-by-state",
+      "path": "data/us-obesity-by-state.csv",
+      "title": "Share of adults with obesity by US state, overall and by sex, each year since 2011",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "location_code",
+          "sex"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Survey year."
+          },
+          {
+            "name": "location_code",
+            "type": "string",
+            "description": "Two-letter postal code of the state, DC or territory (GU Guam, PR Puerto Rico, VI US Virgin Islands); US for the national figure."
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "description": "Name of the state, DC or territory, or United States."
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "Total (all adults), Male or Female."
+          },
+          {
+            "name": "obesity_rate",
+            "type": "number",
+            "description": "Share of adults aged 18 and over with obesity (body mass index of 30 or more, from self-reported height and weight). Per cent. Blank where CDC shows no estimate because the sample was too small or data were not reported."
+          },
+          {
+            "name": "obesity_rate_low",
+            "type": "number",
+            "description": "Lower limit of the 95% confidence interval. Per cent."
+          },
+          {
+            "name": "obesity_rate_high",
+            "type": "number",
+            "description": "Upper limit of the 95% confidence interval. Per cent."
+          },
+          {
+            "name": "sample_size",
+            "type": "integer",
+            "description": "Number of survey respondents behind the estimate."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "national",
+      "title": "One in three American adults now has obesity, up from just over a quarter in 2011",
+      "description": "Share of US adults aged 18 and over with obesity (body mass index of 30 or more, from self-reported height and weight), per cent, each year since 2011 (CDC, BRFSS).",
+      "resources": [
+        "us-obesity-by-state"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "filter": "datum.location_code == 'US' && datum.sex == 'Total'"
+          },
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.obesity_rate)",
+            "as": "rate"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5,
+          "color": "#111827",
+          "point": {
+            "size": 30,
+            "color": "#111827"
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                2011,
+                2025
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 8
+            }
+          },
+          "y": {
+            "field": "rate",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                40
+              ]
+            },
+            "axis": {
+              "title": "Adults with obesity (%)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "rate",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Adults with obesity (%)"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
