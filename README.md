@@ -10,7 +10,7 @@ A third of American adults had obesity in 2025: 33.5%, up from 27.4% in 2011. In
 
 - `data/us-obesity-by-state.csv`: one row per year, place and sex from 2011: the share of adults aged 18 and over with obesity, with its 95% confidence interval and the number of people surveyed. Places are the 50 states, DC, Guam, Puerto Rico, the US Virgin Islands and the United States as a whole.
 
-Obesity here means a body mass index of 30 or more, worked out from the height and weight people report in a telephone survey; people tend to under-report weight, so measured rates are higher. CDC changed the survey's weighting method in 2011, so these figures do not join up with earlier years. Some places have no estimate in some years because too few people were surveyed or no data were reported (for example California, Mississippi and Nevada in 2025).
+Obesity here means a body mass index of 30 or more, worked out from the height and weight people report in a telephone survey; people tend to under-report weight, so measured rates are higher. CDC changed the survey's weighting method in 2011, so these figures do not join up with earlier years. Some places have no estimate in some years because too few people were surveyed or no data were reported. California, Mississippi, Nevada and the US Virgin Islands have no figure for 2025, so that year's national rate leaves those three states out. California's rate is well below average, so the national figure is probably a little high, and the rise from 33.1% in 2024 may not be real.
 
 ## Source and licence
 
