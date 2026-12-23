@@ -1,7 +1,7 @@
 {
   "name": "us-obesity-by-state",
   "title": "US Adult Obesity by State, 2011 to 2025",
-  "description": "A third of American adults (33.5%) had obesity in 2025, up from 27.4% in 2011. In 2011 no state had an adult obesity rate of 35% or more; in 2025 at least 21 did. Adult obesity rates for every state, DC and the territories, overall and for men and women, each year since 2011, from the CDC's Behavioral Risk Factor Surveillance System. Updated annually.",
+  "description": "A third of American adults had obesity in 2025, up from just over a quarter in 2011. In 2011 no state had a rate of 35% or more; in 2025 at least 21 did. Rates for every state, overall and for men and women, each year since 2011.",
   "keywords": [
     "obesity",
     "health",
